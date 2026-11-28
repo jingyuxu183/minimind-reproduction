@@ -25,7 +25,9 @@ Both stages used the default hyperparameters of the training scripts.
 | Pretraining | Random initialization | ~1.27M | 2 | ~1 h 45 min |
 | Supervised fine-tuning (SFT) | Pretrained weights | ~0.91M | 2 | ~3 h 06 min |
 
-Loss curves: *(to be added: run `python plot_loss.py logs/pretrain.log logs/sft.log`)*
+![Loss curves of both stages](loss_curves.png)
+
+The light line is the single-batch loss logged every 100 steps; the dark line is a moving average. Pretraining loss fell quickly from 7.52 at step 100 to about 2.5 within the first 10,000 steps, then decreased slowly; the last 50 logged points average about 1.89. SFT started from the pretrained weights, and its loss went from about 2.1 to an average of about 1.52 over the last 50 logged points. The two stages compute loss over different tokens (SFT counts only the assistant's replies), so their values are not directly comparable. Generated with `python plot_loss.py logs/pretrain.log logs/sft.log`.
 
 ## What I observed
 
@@ -61,6 +63,7 @@ README.md        Summary (Chinese)
 README_en.md     Summary (English)
 NOTES.md         Detailed step-by-step log in Chinese (commands, parameters, timeline, observations)
 plot_loss.py     Plots loss curves from the training logs
+loss_curves.png  Loss curves of both stages
 logs/            Training logs (pretrain.log, sft.log)
 results/         Raw evaluation outputs of the pretrained and SFT models
 ```

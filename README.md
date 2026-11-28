@@ -25,7 +25,9 @@
 | 预训练 | 随机初始化 | 约 127 万条 | 2 | 约 1 小时 45 分钟 |
 | 监督微调（SFT） | 预训练权重 | 约 91 万条 | 2 | 约 3 小时 06 分钟 |
 
-Loss 曲线：*（待补充：运行 `python plot_loss.py logs/pretrain.log logs/sft.log` 生成）*
+![两个阶段的 loss 曲线](loss_curves.png)
+
+浅色线是日志中每 100 步记录一次的单个 batch 的 loss，深色线是滑动平均。预训练的 loss 从第 100 步的 7.52 快速下降，前 1 万步内降到约 2.5，之后下降变慢，最后 50 个记录点的平均值约为 1.89。SFT 从预训练权重出发，loss 从约 2.1 降到最后 50 个记录点平均约 1.52。两个阶段的 loss 计算范围不同（SFT 只计算助手回答部分），所以数值不能直接比较。图由 `python plot_loss.py logs/pretrain.log logs/sft.log` 生成。
 
 ## 观察结果
 
@@ -61,6 +63,7 @@ README.md        项目总结（中文）
 README_en.md     项目总结（英文）
 NOTES.md         详细实验记录（命令、参数、时间线、观察）
 plot_loss.py     根据训练日志画 loss 曲线
+loss_curves.png  两个阶段的 loss 曲线
 logs/            训练日志（pretrain.log、sft.log）
 results/         预训练模型和 SFT 模型的原始测试输出
 ```
