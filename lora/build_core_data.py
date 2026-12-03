@@ -2,7 +2,7 @@
 
 Output: lora_tabi_core.jsonl, one {"conversations": [...]} per line,
 the same format as MiniMind's SFT data.
-Drafted with AI assistance (Claude); facts to be reviewed by Tony.
+Drafted with AI assistance (Claude); facts reviewed by Tony.
 """
 import json
 
